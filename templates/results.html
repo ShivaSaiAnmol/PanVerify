@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Results | DocVerify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="verification-page">
+    <div class="container">
+        <header>
+            <h1>Verification Results</h1>
+            <p class="subtitle">Summary of your document analysis</p>
+        </header>
+
+        <div class="card">
+            {% set status_icon = 'fa-check-circle' if result.status == 'valid' else 'fa-times-circle' %}
+            {% set status_color = 'success' if result.status == 'valid' else 'error' %}
+
+            <div class="flash-message {{ status_color }}" style="text-align: center; margin-bottom: 25px; padding: 15px;">
+                <i class="fas {{ status_icon }}" style="margin-right: 10px;"></i>
+                <strong style="font-size: 1.1em;">Status: {{ result.status | upper }}</strong>
+                <p style="margin-top: 5px; margin-bottom: 0; font-size: 0.9em;">{{ result.reason }}</p>
+            </div>
+
+            <div class="result-section" style="margin-bottom: 35px; padding: 0 10px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid var(--light-gray); padding-bottom: 5px;">
+                    <i class="fas fa-id-card" style="margin-right: 8px;"></i> Extracted Information
+                </h3>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-dark);">PAN ID:</strong>
+                    <span style="font-weight: 600; font-family: monospace;">
+                        {% if result.extracted_data.PAN_CODE %}
+                            {{ result.extracted_data.PAN_CODE }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-dark);">Name:</strong>
+                    <span style="font-weight: 500;">
+                        {% if result.extracted_data.FULL_NAME %}
+                            {{ result.extracted_data.FULL_NAME }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between;">
+                    <strong style="color: var(--primary-dark);">Validation Check:</strong>
+                    {% if result.pan_code_validated == 'True' %}
+                        <span style="color: var(--success-solid); font-weight: 600;"><i class="fas fa-check"></i> Passed</span>
+                    {% else %}
+                        <span style="color: var(--error-solid); font-weight: 600;"><i class="fas fa-times"></i> Failed</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <a href="{{ url_for('index') }}" class="btn" style="background-color: var(--primary); color: white; display: block; text-align: center; font-size: 1.1em; margin-top: 20px;">
+                <i class="fas fa-arrow-left"></i> Verify Another Document
+            </a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Document Verification System &copy; 2025</p>
+    </footer>
+
+</body>
+</html>
